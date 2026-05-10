@@ -1,4 +1,4 @@
-import { BarChart2, Github } from "lucide-react";
+import { BarChart2 } from "lucide-react";
 
 export function Footer() {
   return (

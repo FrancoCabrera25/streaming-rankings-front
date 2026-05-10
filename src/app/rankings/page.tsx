@@ -127,7 +127,7 @@ async function RankingsList({ period }: { period: Period }) {
 
   return (
     <ol className="flex flex-col gap-3" aria-label={`Ranking ${period} de streamers`}>
-      {data.rankings.map((entry, i) => (
+      {data.rankings.map((entry) => (
         <li key={entry.channel.id} className="stagger-item">
           <RankingCard entry={entry} period={period} />
         </li>
