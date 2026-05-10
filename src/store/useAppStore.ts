@@ -60,7 +60,13 @@ export const useAppStore = create<AppStore>()(
     {
       name: "streaming-rankings-store",
       storage: createJSONStorage(() =>
-        typeof window !== "undefined" ? localStorage : null
+        globalThis.window === undefined
+          ? {
+              getItem: () => null,
+              setItem: () => {},
+              removeItem: () => {},
+            }
+          : localStorage
       ),
       // Solo persistir el tema (no el estado de UI)
       partialize: (state) => ({ theme: state.theme }),
