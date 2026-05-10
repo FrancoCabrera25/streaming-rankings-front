@@ -42,7 +42,7 @@ type AppStore = ThemeSlice & UISlice;
 
 export const useAppStore = create<AppStore>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       // Theme
       theme: "dark",
       toggleTheme: () =>
@@ -60,7 +60,7 @@ export const useAppStore = create<AppStore>()(
     {
       name: "streaming-rankings-store",
       storage: createJSONStorage(() =>
-        typeof window !== "undefined" ? localStorage : (null as any)
+        typeof window !== "undefined" ? localStorage : null
       ),
       // Solo persistir el tema (no el estado de UI)
       partialize: (state) => ({ theme: state.theme }),
